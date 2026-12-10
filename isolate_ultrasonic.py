@@ -1,16 +1,16 @@
 from gpiozero import DistanceSensor
 from time import sleep
 
-# Match your exact BCM GPIO pins for each zone
+# Exact BCM GPIO pins for each zone
 ZONES = {
-    "VL": {"echo": 24, "trigger": 23},
-    "VR": {"echo": 25, "trigger": 8},
-    "HL": {"echo": 7,  "trigger": 1},
-    "HR": {"echo": 16, "trigger": 20},
+    "VL": {"echo": 17, "trigger": 27},
+    "VR": {"echo": 24, "trigger": 23},
+    "HL": {"echo": 6,  "trigger": 26},
+    "HR": {"echo": 20, "trigger": 16},
 }
 
 def test_one(name, echo_pin, trig_pin, count=10):
-    print(f"\n=== Testing {name} (ECHO={echo_pin}, TRIG={trig_pin}) ===")
+    print(f"\n=== Testing {name} (ECHO={echo_pin}, TRIG={trig_pin}) ===", flush=True)
     sensor = DistanceSensor(echo=echo_pin, trigger=trig_pin, max_distance=4)
     try:
         for i in range(count):
