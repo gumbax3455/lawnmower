@@ -5,7 +5,6 @@ import atexit
 app = Flask(__name__)
 
 # BTS7960 PWM Pins (BCM numbering)
-# frequency=1000Hz is clean and quiet for BTS7960 drivers
 motors = {
     "cutting": {
         "r": PWMOutputDevice(12, frequency=1000, initial_value=0),
@@ -24,11 +23,12 @@ motors = {
 def set_motor(name: str, speed: float):
     """
     speed: -1.0 to +1.0
-    Positive -> RPWM active, LPWM 0
-    Negative -> LPWM active, RPWM 0
-    Zero     -> Both 0
+    Right motor has forward/backward inverted in software because it is mounted backwards.
     """
     speed = max(-1.0, min(1.0, float(speed)))
+    if name == "right":
+        speed = -speed
+
     m = motors[name]
     if speed > 0:
         m["l"].value = 0
@@ -125,7 +125,7 @@ HTML_PAGE = """
 </head>
 <body>
   <h1>Mower 3-Motor Test Panel</h1>
-  <button class="estop" onclick="stopAll()">STOP ALL MOTORS</button>
+  <button class="estop" onclick="stopAll()">STOP ALL</button>
 
   <!-- Left Drive -->
   <div class="card">
@@ -149,7 +149,7 @@ HTML_PAGE = """
   <div class="card">
     <div class="header">
       <div>
-        <div class="title">Right Driving Motor</div>
+        <div class="title">Right Driving Motor (Inverted)</div>
         <div class="pins">PWM-R: GPIO 13 | PWM-L: GPIO 19</div>
       </div>
       <div class="val" id="val-right">0%</div>
@@ -188,7 +188,7 @@ HTML_PAGE = """
     </div>
     <div class="drive-both">
       <button class="ctrl" onclick="driveBoth(-40)">Both Rev 40%</button>
-      <button class="ctrl stop-btn" onclick="driveBoth(0)">Stop Drive</button>
+      <button class="ctrl stop-btn" onclick="stopAll()">Stop All</button>
       <button class="ctrl" onclick="driveBoth(40)">Both Fwd 40%</button>
     </div>
   </div>
