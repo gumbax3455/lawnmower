@@ -11,12 +11,12 @@ motors = {
         "l": PWMOutputDevice(18, frequency=1000, initial_value=0),
     },
     "left": {
-        "r": PWMOutputDevice(15, frequency=1000, initial_value=0),
-        "l": PWMOutputDevice(14, frequency=1000, initial_value=0),
-    },
-    "right": {
         "r": PWMOutputDevice(13, frequency=1000, initial_value=0),
         "l": PWMOutputDevice(19, frequency=1000, initial_value=0),
+    },
+    "right": {
+        "r": PWMOutputDevice(15, frequency=1000, initial_value=0),
+        "l": PWMOutputDevice(14, frequency=1000, initial_value=0),
     },
 }
 
